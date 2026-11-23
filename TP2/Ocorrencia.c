@@ -1,7 +1,6 @@
 #include <stdio.h>
-#include "Ocorrência.h"
-
-u_int qtd_ocr=0;
+#include <string.h>
+#include "Ocorrencia.h"
 
 struct ocorrencia cadastrarOcr(void)
 {

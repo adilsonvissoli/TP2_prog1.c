@@ -1,7 +1,7 @@
 #include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
 #include "Viatura.h"
-
-u_int qtd_via = 0;
 
 struct viatura cadastrarVia(void)
 {
@@ -65,10 +65,32 @@ struct viatura cadastrarVia(void)
             verif_situacao = 1;
         } if(!verif_situacao){
             printf("Erro na situação. Tente novamente!\n");
-        } while (!verif_tipo || !verif_producao || !verif_valor || !verif_situacao);
-    }
+        }
+    } while (!verif_tipo || !verif_producao || !verif_valor || !verif_situacao);
 
     return aux; 
+}
+
+int inserirVia (node_via_t **lista, via_t via)
+{
+    node_via_t *novo = malloc(1*sizeof(node_via_t)); 
+
+    if (!novo) return 0;
+
+    novo->infos = via;
+    novo->prox = NULL;
+
+    if(!*lista){
+        *lista = novo;
+    } else {
+        node_via_t *aux = *lista;
+        while (aux->prox){
+            aux = aux->prox;
+        }
+        aux->prox = novo;
+        //novo->prox = NULL;
+    }
+    return 1;
 }
 
 void listarVia(void)

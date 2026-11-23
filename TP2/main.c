@@ -1,23 +1,20 @@
 #include <stdio.h>
 #include <string.h>
+#include <stdlib.h>
 #include "Gerais.h"
+#include "Tipos.h"
 #include "Viatura.h"
-#include "Ocorrência.h"
+#include "Ocorrencia.h"
 #include "Atendimento.h"
 
-#define T 100
-
-//tipo inteiro estritamente positivo
-typedef unsigned int u_int;
-
-//criação do tipo string
-typedef char string[T];
-
 //ESTRUTURA --> primeiro switch case para 1. 2. ou 3. --> segundo switch case para as funcoes de cada necessidade. (do while para rodar tudo pelo menos uma vez(em cada menu))
-int opcao, opcao1, opcao2, opcao3;
 
 int main()
 {
+    int opcao, opcao1, opcao2, opcao3;
+    node_via_t *viaturas = NULL;
+    node_ocr_t *ocorrencia = NULL;
+
     do {
         opcao = menu();
             switch (opcao) {

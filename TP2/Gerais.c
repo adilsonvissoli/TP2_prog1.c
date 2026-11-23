@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <string.h>
 #include "Gerais.h"
 
 
@@ -83,7 +84,7 @@ int menu3(void){
 
 void imprimirVia(struct viatura v)
 {
-    verif_via();
+    //verif_via();
 
     printf("\n\nCódigo..............: %02i", v.codigo);
     printf("\nTipo................: %s", v.tipo);
@@ -96,7 +97,7 @@ void imprimirVia(struct viatura v)
 
 void imprimirOcr(struct ocorrencia o)
 {
-    verif_ocr();
+    //verif_ocr();
 
     printf("\n\nCódigo...............: %02i", o.codigo);
     printf("\nTipo.................: %s",  o.tipo);
@@ -106,6 +107,7 @@ void imprimirOcr(struct ocorrencia o)
     printf("\nViatura responsável..: %i",  o.codigo_via);
 }
 
+/*
 void verif_via()
 {
     if(qtd_via == 0){
@@ -119,6 +121,7 @@ void verif_ocr()
         printf("Nenhuma ocorrência cadastrada\n");
     }
 }
+*/
 
 void minusculo(string minuscula)
 {
