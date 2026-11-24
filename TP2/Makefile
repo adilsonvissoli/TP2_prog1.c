@@ -1,22 +1,29 @@
+
 CC = gcc
+FLAGS = -Wall
+CLEAR = rm -f
+SRC = ./src/
+INCLUDE = ./include/
+OBJETOS = ./objs/
+NAME = teste
 
-all: main.o Viatura.o Ocorrencia.o Atendimento.o Gerais.o
-	$(CC) main.o Viatura.o Ocorrencia.o Atendimento.o Gerais.o -o main
+all: $(SRC)main.c viatura.o ocorrencia.o atendimento.o gerais.o menus.o
+	$(CC) $(FLAGS) $(SRC)main.c $(OBJETOS)viatura.o $(OBJETOS)ocorrencia.o $(OBJETOS)atendimento.o $(OBJETOS)gerais.o $(OBJETOS)menus.o -o $(NAME)
 
-main.o: main.c 
-	$(CC) -c main.c 
+viatura.o: $(SRC)Viatura.c $(INCLUDE)Viatura.h
+	$(CC) $(FLAGS) -c $(SRC)Viatura.c -o $(OBJETOS)viatura.o
 
-Viatura.o: Viatura.c 
-	$(CC) -c Viatura.c 
+ocorrencia.o: $(SRC)Ocorrencia.c $(INCLUDE)Ocorrencia.h
+	$(CC) $(FLAGS) -c $(SRC)Ocorrencia.c -o $(OBJETOS)ocorrencia.o
 
-Ocorrencia.o: Ocorrencia.c
-	$(CC) -c Ocorrencia.c 
+atendimento.o: $(SRC)Atendimento.c $(INCLUDE)Atendimento.h
+	$(CC) $(FLAGS) -c $(SRC)Atendimento.c -o $(OBJETOS)atendimento.o
 
-Atendimento.o: Atendimento.c 
-	$(CC) -c Atendimento.c 
+gerais.o: $(SRC)Gerais.c $(INCLUDE)Gerais.h
+	$(CC) $(FLAGS) -c $(SRC)Gerais.c -o $(OBJETOS)gerais.o
 
-Gerais.o: Gerais.c 
-	$(CC) -c Gerais.c
+menus.o: $(SRC)Menus.c $(INCLUDE)Menus.h
+	$(CC) $(FLAGS) -c $(SRC)Menus.c -o $(OBJETOS)menus.o
 
-clear:
-	rm -f *.o main
+REMOVER:
+	$(CLEAR) $(OBJETOS)*.o $(NAME)

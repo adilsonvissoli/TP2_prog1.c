@@ -1,6 +1,12 @@
 #include <stdio.h>
 #include <string.h>
-#include "Ocorrencia.h"
+#include "../include/Ocorrencia.h"
+
+void inicializar_lista_ocorrencias(controle_lista_ocr_t *ocrs)
+{
+    ocrs -> primeiro = NULL;
+    ocrs -> ultimo = NULL;
+}
 
 struct ocorrencia cadastrarOcr(void)
 {

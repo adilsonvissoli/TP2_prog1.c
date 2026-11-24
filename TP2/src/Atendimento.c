@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <string.h>
-#include "Atendimento.h"
+#include "../include/Atendimento.h"
 
 void atendimento(void)
 {

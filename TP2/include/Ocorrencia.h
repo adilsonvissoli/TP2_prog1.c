@@ -3,6 +3,7 @@
 
 #include "Tipos.h"
 
+void inicializar_lista_ocorrencias(controle_lista_ocr_t *ocrs);
 struct ocorrencia cadastrarOcr(void);
 void listarOcr(void);
 void atendidas(void);

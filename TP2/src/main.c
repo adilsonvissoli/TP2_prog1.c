@@ -1,19 +1,25 @@
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
-#include "Gerais.h"
-#include "Tipos.h"
-#include "Viatura.h"
-#include "Ocorrencia.h"
-#include "Atendimento.h"
+#include "../include/Gerais.h"
+#include "../include/Tipos.h"
+#include "../include/Viatura.h"
+#include "../include/Ocorrencia.h"
+#include "../include/Atendimento.h"
 
 //ESTRUTURA --> primeiro switch case para 1. 2. ou 3. --> segundo switch case para as funcoes de cada necessidade. (do while para rodar tudo pelo menos uma vez(em cada menu))
 
 int main()
 {
     int opcao, opcao1, opcao2, opcao3;
+
     node_via_t *viaturas = NULL;
     node_ocr_t *ocorrencia = NULL;
+
+    controle_lista_via_t lista_viaturas;
+    controle_lista_ocr_t listas_ocorrencias;
+    inicializar_lista_viaturas(&lista_viaturas);
+    inicializar_lista_ocorrencias(&listas_ocorrencias);
 
     do {
         opcao = menu();

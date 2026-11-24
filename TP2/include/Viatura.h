@@ -3,6 +3,7 @@
 
 #include "Tipos.h"
 
+void inicializar_lista_viaturas(controle_lista_via_t *vias);
 struct viatura cadastrarVia(void);
 int inserirVia (node_via_t **lista, via_t via);
 void listarVia(void);

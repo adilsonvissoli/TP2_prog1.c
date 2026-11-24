@@ -47,4 +47,15 @@ typedef struct node_ocr {
     struct node_ocr *prox;
 } node_ocr_t;   
 
+typedef struct controle_lista_via {
+    node_via_t *primeiro;
+    node_via_t *ultimo;
+} controle_lista_via_t;
+
+typedef struct controle_lista_ocr {
+    node_ocr_t *primeiro;
+    node_ocr_t *ultimo;
+} controle_lista_ocr_t;
+
+
 #endif

@@ -1,7 +1,14 @@
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
-#include "Viatura.h"
+#include "../include/Viatura.h"
+
+
+void inicializar_lista_viaturas(controle_lista_via_t *vias)
+{
+    vias -> primeiro = NULL;
+    vias -> ultimo = NULL;
+}
 
 struct viatura cadastrarVia(void)
 {
