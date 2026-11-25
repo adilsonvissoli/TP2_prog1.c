@@ -61,6 +61,28 @@ struct ocorrencia cadastrarOcr(void)
     return aux;
 }
 
+int inserir_via(node_ocr_t **lista, ocr_t ocr)
+{
+    node_ocr_t *novo = malloc(1*sizeof(node_ocr_t)); 
+
+    if (!novo) return 0;
+
+    novo->infos = ocr;
+    novo->prox = NULL;
+
+    if(!*lista){
+        *lista = novo;
+    } else {
+        node_ocr_t *aux = *lista;
+        while (aux->prox){
+            aux = aux->prox;
+        }
+        aux->prox = novo;
+    }
+
+    return 1;
+}
+
 void listarOcr(void)
 {
     for(int i=0; i < qtd_ocr; i++){
