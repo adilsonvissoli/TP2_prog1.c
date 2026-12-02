@@ -3,9 +3,13 @@
 
 #include "Tipos.h"
 
+//lista encadeada
 void inicializar_lista_ocorrencias(controle_lista_ocr_t *ocrs);
-struct ocorrencia cadastrarOcr(void);
-int inserir_via(node_ocr_t **lista, ocr_t ocr);
+ocr_t cadastrarOcr(ocr_t *aux);
+node_ocr_t *criar_novo_node_ocr(ocr_t ocr);
+void inserir_node_lista_ocr(controle_lista_ocr_t *ctrl, node_ocr_t *node);
+
+//funções da lista
 void listarOcr(void);
 void atendidas(void);
 void pendentes(void);

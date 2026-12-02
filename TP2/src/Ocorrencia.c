@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <string.h>
+#include <stdlib.h>
 #include "../include/Ocorrencia.h"
 
 void inicializar_lista_ocorrencias(controle_lista_ocr_t *ocrs)
@@ -8,80 +9,83 @@ void inicializar_lista_ocorrencias(controle_lista_ocr_t *ocrs)
     ocrs -> ultimo = NULL;
 }
 
-struct ocorrencia cadastrarOcr(void)
+ocr_t cadastrarOcr(ocr_t *aux)
 {
-    struct ocorrencia aux;
-    int verif_tipo = 0, verif_data = 0 ;
+    int verif_tipo = 0, verif_data = 0;
 
     do{
+        aux->codigo = codigo;
+        aux->status = 0;
+        aux->codigo_via = 0;
         //-------cadastro
-        verif_tipo = 0, verif_data = 0 ;
+        verif_tipo = 0, verif_data = 0;
 
-        aux.codigo = qtd_ocr;
+        aux->codigo = codigo;
         printf("Código..............: %02i", qtd_ocr);
 
         printf("\n-->Assalto, latrocínio, roubo, furto, acidente de trânsito, estupro, estorção.<--\n");
         printf("Crime cometido......:");
-        fgets(aux.tipo, T, stdin);
-        aux.tipo[strlen(aux.tipo)-1] = '\0';
-        minusculo(aux.tipo);
+        fgets(aux->tipo, T, stdin);
+        aux->tipo[strlen(aux->tipo)-1] = '\0';
+        minusculo(aux->tipo);
 
         printf("dia/mês/ano.........:");
-        scanf("%d/%d/%d", &aux.data.dia, &aux.data.mes, &aux.data.ano);
+        scanf("%d/%d/%d", &aux->data.dia, &aux->data.mes, &aux->data.ano);
         getchar();
 
         printf("Nome completo do registrante....:");
-        fgets(aux.nome, T, stdin); 
-        aux.nome[strlen(aux.nome) -1] = '\0';
+        fgets(aux->nome, T, stdin); 
+        aux->nome[strlen(aux->nome) -1] = '\0';
 
 
         //---------------VERIFICACAO
-        if(!strcmp(aux.tipo, "assalto") ||
-            !strcmp(aux.tipo, "latrocínio") ||
-            !strcmp(aux.tipo, "roubo") ||
-            !strcmp(aux.tipo, "furto") ||
-            !strcmp(aux.tipo, "acidente de trânsito") ||
-            !strcmp(aux.tipo, "estupro") ||
-            !strcmp(aux.tipo, "estorção")){
+        if(!strcmp(aux->tipo, "assalto") ||
+            !strcmp(aux->tipo, "latrocínio") ||
+            !strcmp(aux->tipo, "roubo") ||
+            !strcmp(aux->tipo, "furto") ||
+            !strcmp(aux->tipo, "acidente de trânsito") ||
+            !strcmp(aux->tipo, "estupro") ||
+            !strcmp(aux->tipo, "estorção")){
             verif_tipo = 1;
         } if(!verif_tipo){
             printf("Erro no crime cometido. Tente novamente!\n");
         }
 
-        verif_data = verificacao_data(aux.data.dia, aux.data.mes, aux.data.ano);
+        verif_data = verificacao_data(aux->data.dia, aux->data.mes, aux->data.ano);
 
         if(!verif_data){
             printf("Erro no campus da data. Tente novamente!\n");
         }
-
-        aux.status = 0;
-        aux.codigo_via = 0;
     } while (!verif_tipo || !verif_data);
 
     return aux;
 }
 
-int inserir_via(node_ocr_t **lista, ocr_t ocr)
+node_ocr_t *criar_novo_node_ocr(ocr_t ocr)
 {
-    node_ocr_t *novo = malloc(1*sizeof(node_ocr_t)); 
+    node_ocr_t *novo_node = NULL;
 
-    if (!novo) return 0;
+    novo_node = (node_ocr_t*)malloc(sizeof(node_ocr_t));
 
-    novo->infos = ocr;
-    novo->prox = NULL;
+    if(!novo_node) return NULL;
 
-    if(!*lista){
-        *lista = novo;
-    } else {
-        node_ocr_t *aux = *lista;
-        while (aux->prox){
-            aux = aux->prox;
-        }
-        aux->prox = novo;
-    }
+    novo_node -> ocr = infos;
+    novo_node -> prox = NULL;
 
-    return 1;
+    return novo_node;
 }
+
+void inserir_node_lista_ocr(controle_lista_ocr_t *ctrl, node_ocr_t *node)
+{
+    if(!ctrl->primeiro && !ctrl->ultimo){
+        ctrl->primeiro = ctrl->ultimo = node;
+    } else {
+        ctrl->ultimo->prox = node;
+        ctrl->ultimo = node;
+    }
+}
+
+#if 0
 
 void listarOcr(void)
 {
@@ -147,3 +151,5 @@ void por_tipo(void)
         printf("Nenhuma ocorrência encontrada!\n");
     }
 }
+
+#endif

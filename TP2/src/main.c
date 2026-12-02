@@ -12,9 +12,14 @@
 int main()
 {
     int opcao, opcao1, opcao2, opcao3;
+    
 
     node_via_t *viaturas = NULL;
     node_ocr_t *ocorrencia = NULL;
+    controle_lista_via_t = controle_lista_via;
+    controle_lista_via.qtd_via = 0;
+    controle_lista_ocr_t = controle_lista_ocr;
+    controle_lista_ocr.qtd_ocr = 0;
 
     controle_lista_via_t lista_viaturas;
     controle_lista_ocr_t listas_ocorrencias;

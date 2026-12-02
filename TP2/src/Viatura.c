@@ -2,6 +2,7 @@
 #include <string.h>
 #include <stdlib.h>
 #include "../include/Viatura.h"
+#include "../include/Gerais.h"
 
 
 void inicializar_lista_viaturas(controle_lista_via_t *vias)
@@ -10,65 +11,63 @@ void inicializar_lista_viaturas(controle_lista_via_t *vias)
     vias -> ultimo = NULL;
 }
 
-struct viatura cadastrarVia(void)
+via_t cadastrarVia(via_t *aux)
 {
-    struct viatura aux;
     int verif_tipo=0, verif_producao=0, verif_valor=0, verif_situacao=0;
-
+    aux->codigo = codigo;
     do{
         //---------cadastro
         verif_tipo=0, verif_producao=0, verif_valor=0, verif_situacao=0;
-        aux.codigo = qtd_via;
-        printf("\nCódigo..............:%02i\n", qtd_via);
+        printf("\nCódigo..............:%02i\n", aux->codigo);
         
         printf("Tipo................:");
-        fgets(aux.tipo, T, stdin);
-        aux.tipo[strlen(aux.tipo)-1] = '\0';
-        minusculo(aux.tipo);
+        fgets(aux->tipo, T, stdin);
+        aux->tipo[strlen(aux->tipo)-1] = '\0';
+        minusculo(aux->tipo);
 
         printf("Fabricante..........:");
-        fgets(aux.fabricante, T, stdin);
-        aux.fabricante[strlen(aux.fabricante)-1] = '\0';
-        minusculo(aux.fabricante);
+        fgets(aux->fabricante, T, stdin);
+        aux->fabricante[strlen(aux->fabricante)-1] = '\0';
+        minusculo(aux->fabricante);
 
         printf("Modelo..............:");
-        fgets(aux.modelo, T, stdin);
-        aux.modelo[strlen(aux.modelo)-1] = '\0';
-        minusculo(aux.modelo);
+        fgets(aux->modelo, T, stdin);
+        aux->modelo[strlen(aux->modelo)-1] = '\0';
+        minusculo(aux->modelo);
 
         printf("Ano de produção.....:");
-        scanf("%i", &aux.producao);
+        scanf("%i", &aux->producao);
         getchar();
         printf("valor...............:");
-        scanf("%f", &aux.valor);
+        scanf("%f", &aux->valor);
         getchar();
 
         printf("Ativa --> 1 // Parada --> 0\n");
         printf("Situação............:");
-        scanf("%i", &aux.situacao);
+        scanf("%i", &aux->situacao);
         getchar();
 
         //----------------VERIFICAÇÕES
         //se nn for moto nem carro
-        if(!strcmp(aux.tipo, "carro") || !strcmp(aux.tipo, "moto")){
+        if(!strcmp(aux->tipo, "carro") || !strcmp(aux->tipo, "moto")){
             verif_tipo = 1;
         } if(!verif_tipo){
             printf("Erro no tipo. Digite novamente!\n");
         }
         //muito extremo
-        if(aux.producao > 1800 && aux.producao <= 2027){
+        if(aux->producao > 1800 && aux->producao <= 2027){
             verif_producao = 1;
         } if(!verif_producao){
             printf("Erro no ano de produção. Tente novamente!\n");
         }
         //entre cem milhoes e 1
-        if(aux.valor > 0 && aux.valor <= 100000000){
+        if(aux->valor > 0 && aux->valor <= 100000000){
             verif_valor = 1;
         } if(!verif_valor){
             printf("Erro no valor. Tente novamente!\n");
         }
         // 0 ou 1
-        if(aux.situacao == 0 || aux.situacao == 1){
+        if(aux->situacao == 0 || aux->situacao == 1){
             verif_situacao = 1;
         } if(!verif_situacao){
             printf("Erro na situação. Tente novamente!\n");
@@ -78,34 +77,38 @@ struct viatura cadastrarVia(void)
     return aux; 
 }
 
-int inserirVia (node_via_t **lista, via_t via)
+node_via_t *criar_novo_node_via(via_t via)
 {
-    node_via_t *novo = malloc(1*sizeof(node_via_t)); 
+    node_via_t *novo_node = NULL;
 
-    if (!novo) return 0;
+    novo_node = (node_via_t*)malloc(sizeof(node_peixe_t));
 
-    novo->infos = via;
-    novo->prox = NULL;
+    if(!novo_node) return NULL: 
 
-    if(!*lista){
-        *lista = novo;
-    } else {
-        node_via_t *aux = *lista;
-        while (aux->prox){
-            aux = aux->prox;
-        }
-        aux->prox = novo;
-        //novo->prox = NULL;
-    }
-    return 1;
+    novo_node -> via = infos;
+    novo_node -> prox = NULL;
+
+    return novo_node;
 }
 
-void listarVia(void)
+void inserir_node_lista_via(controle_lista_via_t *ctrl, node_via_t *node)
+{
+    if(!ctrl->primeiro && !ctrl->ultimo){
+        ctrl->primeiro = ctrl->ultimo = node;
+    } else {
+        ctrl->ultimo->prox = node;
+        ctrl->ultimo = node;
+    }
+}
+
+void listarVia(node_via_t *inicio)
 {
     for(int i=0; i < qtd_via; i++){
         imprimirVia(via[i]);
     }
 }
+
+#if 0
 
 void ativas(void)
 {
@@ -189,3 +192,5 @@ void verif(void)
             printf("Viatura não existente!\n");
     }
 }
+
+#endif
