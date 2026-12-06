@@ -3,9 +3,9 @@
 
 #include "Tipos.h"
 
-void atendimento(void);
-void PorVia(void);
-void PorTipo(void);
-void PorInter(void);
+void atendimento(node_via_t *vias, node_ocr_t *ocrs);
+void PorVia(node_via_t *vias, node_ocr_t *inicio);
+void PorTipo(node_ocr_t *inicio);
+void PorInter(node_ocr_t *inicio);
 
 #endif

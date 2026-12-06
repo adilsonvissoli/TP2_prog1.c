@@ -98,13 +98,13 @@ int main()
                     switch (opcao3) {
                         case 0:
                         break;
-                        case 1: //atendimento();
+                        case 1: atendimento(lista_via.primeiro, lista_ocr.primeiro);
                                 break;
-                        case 2: //PorVia();
+                        case 2: PorVia(lista_via.primeiro, lista_ocr.primeiro);
                                 break;
-                        case 3: //PorTipo();
+                        case 3: PorTipo(lista_ocr.primeiro);
                                 break;
-                        case 4: //PorInter();
+                        case 4: PorInter(lista_ocr.primeiro);
                                 break; 
                         default: printf("Opção não existente!");
                         break;           
