@@ -3,8 +3,8 @@
 
 #include "Tipos.h"
 
-void imprimirVia(struct viatura v);
-void imprimirOcr(struct ocorrencia o);
+void imprimirVia(via_t *v);
+void imprimirOcr(ocr_t *o);
 //void verif_via();
 //void verif_ocr();
 void minusculo(string palavra);

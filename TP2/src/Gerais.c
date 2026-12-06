@@ -2,29 +2,29 @@
 #include <string.h>
 #include "../include/Gerais.h"
 
-void imprimirVia(struct viatura v)
+void imprimirVia(via_t *v)
 {
     //verif_via();
 
-    printf("\n\nCódigo..............: %02i", v.codigo);
-    printf("\nTipo................: %s", v.tipo);
-    printf("\nFabricante..........: %s", v.fabricante);
-    printf("\nModelo..............: %s", v.modelo);
-    printf("\nAno de produção.....: %i", v.producao);
-    printf("\nvalor...............: %.2f", v.valor);
-    printf("\nSituação............: %s", v.situacao ? "Ativa" : "Parada");
+    printf("\n\nCódigo..............: %02i", v->codigo);
+    printf("\nTipo................: %s", v->tipo);
+    printf("\nFabricante..........: %s", v->fabricante);
+    printf("\nModelo..............: %s", v->modelo);
+    printf("\nAno de produção.....: %i", v->producao);
+    printf("\nvalor...............: %.2f", v->valor);
+    printf("\nSituação............: %s", v->situacao ? "Ativa" : "Parada");
 }
 
-void imprimirOcr(struct ocorrencia o)
+void imprimirOcr(ocr_t *o)
 {
     //verif_ocr();
 
-    printf("\n\nCódigo...............: %02i", o.codigo);
-    printf("\nTipo.................: %s",  o.tipo);
-    printf("\nData.................: %02i/%02i/%i", o.data.dia, o.data.mes, o.data.ano);
-    printf("\nRegistrante..........: %s",  o.nome);
-    printf("\nStatus de ocorrência.: %s",  o.status ? "Atendida" : "Pendente");
-    printf("\nViatura responsável..: %i",  o.codigo_via);
+    printf("\n\nCódigo...............: %02i", o->codigo);
+    printf("\nTipo.................: %s",  o->tipo);
+    printf("\nData.................: %02i/%02i/%i", o->data.dia, o->data.mes, o->data.ano);
+    printf("\nRegistrante..........: %s",  o->nome);
+    printf("\nStatus de ocorrência.: %s",  o->status ? "Atendida" : "Pendente");
+    printf("\nViatura responsável..: %i",  o->codigo_via);
 }
 
 /*

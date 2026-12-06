@@ -2,14 +2,16 @@
 #include <string.h>
 #include <stdlib.h>
 #include "../include/Ocorrencia.h"
+#include "../include/Gerais.h"
 
 void inicializar_lista_ocorrencias(controle_lista_ocr_t *ocrs)
 {
     ocrs -> primeiro = NULL;
     ocrs -> ultimo = NULL;
+    ocrs -> qtd_ocr = 0;
 }
 
-ocr_t cadastrarOcr(ocr_t *aux)
+void cadastrarOcr(ocr_t *aux, u_int codigo)
 {
     int verif_tipo = 0, verif_data = 0;
 
@@ -21,7 +23,7 @@ ocr_t cadastrarOcr(ocr_t *aux)
         verif_tipo = 0, verif_data = 0;
 
         aux->codigo = codigo;
-        printf("Código..............: %02i", qtd_ocr);
+        printf("Código..............: %02i", aux->codigo);
 
         printf("\n-->Assalto, latrocínio, roubo, furto, acidente de trânsito, estupro, estorção.<--\n");
         printf("Crime cometido......:");
@@ -57,8 +59,6 @@ ocr_t cadastrarOcr(ocr_t *aux)
             printf("Erro no campus da data. Tente novamente!\n");
         }
     } while (!verif_tipo || !verif_data);
-
-    return aux;
 }
 
 node_ocr_t *criar_novo_node_ocr(ocr_t ocr)
@@ -69,7 +69,7 @@ node_ocr_t *criar_novo_node_ocr(ocr_t ocr)
 
     if(!novo_node) return NULL;
 
-    novo_node -> ocr = infos;
+    novo_node -> infos = ocr;
     novo_node -> prox = NULL;
 
     return novo_node;
@@ -83,56 +83,110 @@ void inserir_node_lista_ocr(controle_lista_ocr_t *ctrl, node_ocr_t *node)
         ctrl->ultimo->prox = node;
         ctrl->ultimo = node;
     }
+    ctrl->qtd_ocr++;
 }
 
-#if 0
-
-void listarOcr(void)
+void listarOcr(node_ocr_t *inicio)
 {
-    for(int i=0; i < qtd_ocr; i++){
-        imprimirOcr(ocr[i]);
+    node_ocr_t *p;
+
+    if(!inicio){
+        printf("Nenhuma ocorrência cadastrada!");
+        return;
+    }
+
+    for(p = inicio; p != NULL; p = p->prox){
+        imprimirOcr(&p->infos);
     }
 }
 
-void atendidas(void)
+void liberarOcr(controle_lista_ocr_t *ctrl)
 {
-    for(int i=0; i < qtd_ocr; i++){
-        if(ocr[i].status){
-            imprimirOcr(ocr[i]);
+    node_ocr_t *p = ctrl->primeiro;
+    node_ocr_t *prox;
+
+    while(p != NULL){
+        prox = p->prox;
+        free(p);
+        p = prox;
+    }
+    ctrl->primeiro = ctrl->ultimo = NULL;
+    ctrl->qtd_ocr = 0;
+}
+
+u_int proximoCodigoOcr(controle_lista_ocr_t *ctrl)
+{
+    if(ctrl->ultimo == NULL){   
+        return 1;
+    }
+
+    return ctrl->ultimo->infos.codigo + 1;
+}
+
+node_ocr_t *buscarOcr(node_ocr_t *inicio, int codigo)
+{   
+    if(inicio == NULL) return NULL;
+
+    if(codigo == inicio->infos.codigo){
+        return inicio;
+    }
+
+    return buscarOcr(inicio->prox, codigo);
+}
+
+int ocr_atendidas(node_ocr_t *inicio)
+{
+    node_ocr_t *p;
+    int encontrou = 0;
+
+    for(p = inicio; p != NULL; p = p -> prox){
+        if(p->infos.status ){
+            imprimirOcr(&p->infos);
+            encontrou = 1;
         }
+    } if (!encontrou){
+        printf("Nenhuma ocorrência está ativa!\n");
     }
 }
 
-void pendentes(void)
+void ocr_pendentes(node_ocr_t *inicio)
 {
-    for(int i=0; i < qtd_ocr; i++){
-        if(ocr[i].status == 0){
-            imprimirOcr(ocr[i]);
+    node_ocr_t *p;
+    int encontrou = 0;
+
+    for(p = inicio; p != NULL; p = p -> prox){
+        if(!p->infos.status ){
+            imprimirOcr(&p->infos);
+            encontrou = 1;
         }
+    } if (!encontrou){
+        printf("Nenhuma ocorrência está ativa!\n");
     }
 }
 
-void por_codigo(void)
+void ocr_por_codigo(node_ocr_t *inicio)
 {
-    int teste = 0, encontrou = 0;
+    node_ocr_t *aux;
+    int teste = 0;
 
     printf("Qual ocorrência você quer verificar (Por código)?\n");
     printf("-->");
     scanf("%i", &teste);
+    getchar();
 
-    for(int i=0; i<qtd_ocr; i++){
-        if(ocr[i].codigo == teste){
-            imprimirOcr(ocr[i]);
-            encontrou = 1;
-        }
-    } if(!encontrou){
+    aux = buscarOcr(inicio, teste);
+
+    if (aux == NULL) {
         printf("Nenhuma ocorrência encontrada!\n");
+    } else {
+        imprimirOcr(&aux->infos);
     }
 }
 
 //Consulta ocorrência por tipo
-void por_tipo(void)
+void ocr_por_tipo(node_ocr_t *inicio)
 {
+    node_ocr_t *p;
     string teste;
     int encontrou = 0;
 
@@ -142,14 +196,14 @@ void por_tipo(void)
     minusculo(teste);
     teste[strlen(teste)-1] = '\0';
 
-    for(int i=0; i < qtd_ocr; i++){
-        if(!strcmp(teste, ocr[i].tipo)){
-            imprimirOcr(ocr[i]);
+    for (p = inicio; p != NULL; p = p->prox) {
+        if (!strcmp(p->infos.tipo, teste)) {
+            imprimirOcr(&p->infos);
             encontrou = 1;
         }
-    } if(!encontrou){
+    }
+
+    if (!encontrou) {
         printf("Nenhuma ocorrência encontrada!\n");
     }
 }
-
-#endif

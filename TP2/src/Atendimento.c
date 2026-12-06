@@ -2,6 +2,7 @@
 #include <string.h>
 #include "../include/Atendimento.h"
 
+#if 0
 void atendimento(void)
 {
     int testeOcr = 0, testeVia = 0, encontrouOcr=0, encontrouVia=0;
@@ -141,3 +142,4 @@ void PorInter(void)
             printf("Não há ocorrências nese intervalo de datas!\n");
         } 
 }
+#endif

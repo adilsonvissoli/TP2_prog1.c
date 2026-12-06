@@ -2,6 +2,7 @@
 #include <string.h>
 #include <stdlib.h>
 #include "../include/Gerais.h"
+#include "../include/Menus.h"
 #include "../include/Tipos.h"
 #include "../include/Viatura.h"
 #include "../include/Ocorrencia.h"
@@ -13,18 +14,17 @@ int main()
 {
     int opcao, opcao1, opcao2, opcao3;
     
+    node_via_t *node_via = NULL;
+    node_ocr_t *node_ocr = NULL;
 
-    node_via_t *viaturas = NULL;
-    node_ocr_t *ocorrencia = NULL;
-    controle_lista_via_t = controle_lista_via;
-    controle_lista_via.qtd_via = 0;
-    controle_lista_ocr_t = controle_lista_ocr;
-    controle_lista_ocr.qtd_ocr = 0;
+    controle_lista_via_t lista_via;
+    controle_lista_ocr_t lista_ocr;
 
-    controle_lista_via_t lista_viaturas;
-    controle_lista_ocr_t listas_ocorrencias;
-    inicializar_lista_viaturas(&lista_viaturas);
-    inicializar_lista_ocorrencias(&listas_ocorrencias);
+    via_t nova_via;
+    ocr_t nova_ocr;
+
+    inicializar_lista_viaturas(&lista_via);
+    inicializar_lista_ocorrencias(&lista_ocr);
 
     do {
         opcao = menu();
@@ -36,22 +36,25 @@ int main()
                     switch (opcao1) {
                         case 0:
                         break;
-                        case 1: if (qtd_via >= T) {
-                                    printf("O limite de viaturas foi atingido!\n");
+                        case 1: //primeiro o codigo, depois cadastra, depois cria o nó e por fim junta os dois 
+                                cadastrarVia(&nova_via, proximoCodigoVia(&lista_via));
+                                node_via = criar_novo_node_via(nova_via);
+                                if (!node_via) { //node_via == NULL     
+                                printf("Falha na criação do nó!\n");
                                 } else {
-                                    via[qtd_via] = cadastrarVia();
-                                    qtd_via++;
+                                    inserir_node_lista_via(&lista_via, node_via);
+                                    printf("Viatura cadastrada com sucesso!\n");
                                 }
                                 break;
-                        case 2: listarVia();
+                        case 2: listarVia(lista_via.primeiro);
                                 break;              
-                        case 3: ativas();
+                        case 3: via_ativas(lista_via.primeiro);
                                 break;
-                        case 4: modelo();
+                        case 4: via_modelo(lista_via.primeiro);
                                 break;
-                        case 5: baixa();
+                        case 5: via_baixa(lista_via.primeiro);
                                 break;
-                        case 6: verif();
+                        case 6: via_verif(lista_via.primeiro);
                                 break;
                         default: printf("Opção não existente!");
                         break;
@@ -64,22 +67,25 @@ int main()
                     switch (opcao2) {
                         case 0:
                         break;
-                        case 1: if(qtd_ocr >= T){
-                                    printf("O limite de ocorrências foi atingido!\n");
+                        case 1: //primeiro o codigo, depois cadastra, depois cria o nó e por fim junta os dois 
+                                cadastrarOcr(&nova_ocr, proximoCodigoOcr(&lista_ocr));
+                                node_ocr = criar_novo_node_ocr(nova_ocr);
+                                if (!node_ocr) { //node_ocr == NULL     
+                                printf("Falha na criação do nó!\n");
                                 } else {
-                                    ocr[qtd_ocr] = cadastrarOcr();
-                                    qtd_ocr++;
-                                }   
+                                    inserir_node_lista_ocr(&lista_ocr, node_ocr);
+                                    printf("Ocorrência cadastrada com sucesso!\n");
+                                }
                                 break;
-                        case 2: listarOcr();
+                        case 2: listarOcr(lista_ocr.primeiro);
                                 break;
-                        case 3: atendidas();
+                        case 3: ocr_atendidas(lista_ocr.primeiro);
                                 break;
-                        case 4: pendentes();
+                        case 4: ocr_pendentes(lista_ocr.primeiro);
                                 break;
-                        case 5: por_codigo();       
+                        case 5: ocr_por_codigo(lista_ocr.primeiro);       
                                 break;
-                        case 6: por_tipo();
+                        case 6: ocr_por_tipo(lista_ocr.primeiro);
                                 break;
                         default: printf("Opção não existente!");
                         break;
@@ -92,13 +98,13 @@ int main()
                     switch (opcao3) {
                         case 0:
                         break;
-                        case 1: atendimento();
+                        case 1: //atendimento();
                                 break;
-                        case 2: PorVia();
+                        case 2: //PorVia();
                                 break;
-                        case 3: PorTipo();
+                        case 3: //PorTipo();
                                 break;
-                        case 4: PorInter();
+                        case 4: //PorInter();
                                 break; 
                         default: printf("Opção não existente!");
                         break;           
@@ -107,5 +113,9 @@ int main()
                 break;
             }
     } while(opcao != 0);   
+
+    liberarVia(&lista_via);
+    liberarOcr(&lista_ocr);
+
     return 0;
 }

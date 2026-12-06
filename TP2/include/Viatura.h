@@ -5,15 +5,16 @@
 
 //lista encadeada
 void inicializar_lista_viaturas(controle_lista_via_t *vias);
-via_t cadastrarVia(via_t *aux);
+void cadastrarVia(via_t *aux, u_int codigo);
 node_via_t *criar_novo_node_via(via_t via);
 void inserir_node_lista_via(controle_lista_via_t *ctrl, node_via_t *node);
-
-//funções da lista
 void listarVia(node_via_t *inicio);
-void ativas(void);
-void modelo(void);
-void baixa(void);
-void verif(void);
+void liberarVia(controle_lista_via_t *ctrl);
+u_int proximoCodigoVia(controle_lista_via_t *ctrl);
+node_via_t *buscarVia(node_via_t *inicio, u_int codigo);
+int via_ativas(node_via_t *inicio);
+void via_modelo(node_via_t *inicio);
+void via_baixa(node_via_t *inicio);
+void via_verif(node_via_t *inicio);
 
 #endif

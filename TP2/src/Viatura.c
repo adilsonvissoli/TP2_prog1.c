@@ -9,9 +9,10 @@ void inicializar_lista_viaturas(controle_lista_via_t *vias)
 {
     vias -> primeiro = NULL;
     vias -> ultimo = NULL;
+    vias -> qtd_via = 0;
 }
 
-via_t cadastrarVia(via_t *aux)
+void cadastrarVia(via_t *aux, u_int codigo)
 {
     int verif_tipo=0, verif_producao=0, verif_valor=0, verif_situacao=0;
     aux->codigo = codigo;
@@ -74,18 +75,18 @@ via_t cadastrarVia(via_t *aux)
         }
     } while (!verif_tipo || !verif_producao || !verif_valor || !verif_situacao);
 
-    return aux; 
 }
 
 node_via_t *criar_novo_node_via(via_t via)
 {
     node_via_t *novo_node = NULL;
 
-    novo_node = (node_via_t*)malloc(sizeof(node_peixe_t));
+    novo_node = (node_via_t*)malloc(sizeof(node_via_t));
 
-    if(!novo_node) return NULL: 
+    if(!novo_node) return NULL;
 
-    novo_node -> via = infos;
+
+    novo_node -> infos = via;
     novo_node -> prox = NULL;
 
     return novo_node;
@@ -99,98 +100,138 @@ void inserir_node_lista_via(controle_lista_via_t *ctrl, node_via_t *node)
         ctrl->ultimo->prox = node;
         ctrl->ultimo = node;
     }
+    ctrl->qtd_via++;
 }
 
 void listarVia(node_via_t *inicio)
 {
-    for(int i=0; i < qtd_via; i++){
-        imprimirVia(via[i]);
+    node_via_t *p;
+
+    if(!inicio){
+        printf("Nenhuma viatura cadastrada!");
+        return;
+    }
+
+    for(p = inicio; p != NULL; p = p->prox){
+        imprimirVia(&p->infos);
     }
 }
 
-#if 0
-
-void ativas(void)
+void liberarVia(controle_lista_via_t *ctrl)
 {
-    int encontrou =0;
-    for(int i=0; i < qtd_via; i++){
-        if(via[i].situacao){
-            imprimirVia(via[i]);
+    node_via_t *p = ctrl->primeiro;
+    node_via_t *prox;
+
+    while(p != NULL){
+        prox = p->prox;
+        free(p);
+        p = prox;
+    }
+    ctrl->primeiro = ctrl->ultimo = NULL;
+    ctrl->qtd_via = 0;
+}
+
+u_int proximoCodigoVia(controle_lista_via_t *ctrl)
+{
+    if(ctrl->ultimo == NULL){
+        return 1;
+    }
+
+    return ctrl->ultimo->infos.codigo + 1;
+}
+
+node_via_t *buscarVia(node_via_t *inicio, u_int codigo)
+{   
+    if(inicio == NULL) return NULL;
+
+    if(codigo == inicio->infos.codigo){
+        return inicio;
+    }
+
+    return buscarVia(inicio->prox, codigo);
+}
+
+
+int via_ativas(node_via_t *inicio)
+{
+    node_via_t *p;
+    int encontrou = 0;
+
+    for(p = inicio; p != NULL; p = p -> prox){
+        if(p->infos.situacao ){
+            imprimirVia(&p->infos);
             encontrou = 1;
         }
-    } if(!encontrou){
-        printf("Não há nenhuma viatura ativa!\n");
+    } if (!encontrou){
+        printf("Nenhuma viatura está ativa!\n");
     }
+
+    return encontrou;
 }
 
-void modelo(void)
+void via_modelo(node_via_t *inicio)
 {
+    node_via_t *p;
     string teste;
     int encontrou =0;
+
     printf("Qual é o modelo que você deseja consultar?\n");
     printf("-->");
     fgets(teste, T, stdin);
     teste[strlen(teste)-1]='\0';
 
-    for(int i=0; i < qtd_via; i++){
-        if(!strcmp(via[i].modelo, teste)){
-            imprimirVia(via[i]);
-            encontrou =1;
+    for(p = inicio; p != NULL; p = p -> prox){
+        if(!strcmp(p->infos.modelo, teste)){
+            imprimirVia(&p->infos);
+            encontrou = 1;
         }
     } if(!encontrou){
         printf("Não há nenhuma viatura desse modelo cadastrada!\n");
     }
 }
 
-void baixa(void)
+void via_baixa(node_via_t *inicio)
 {
+    node_via_t *aux;
+    u_int codigo;
     int baixa;
-    int encontrou_via=0,encontrou_codigo=0;
-    for(int i=0; i < qtd_via; i++){
-        if(via[i].situacao){
-            imprimirVia(via[i]);
-            encontrou_via=1;
-        }
-    } if(!encontrou_via){
-        printf("Não há nenhuma viatura ativa!\n");
+    int encontrou_codigo=0;
+    
+    if(via_ativas(!inicio)){
+        return;
     }
+
     printf("\nPara dar baixa em uma viatura, veja as opções de baixa e indique-a pelo seu código\n");
     printf("-->");
     scanf("%i", &baixa);
+    getchar();
 
-    for(int i=0; i < qtd_via; i++){
-        if(via[i].codigo == baixa){
-            if(via[i].situacao == 0){
-                printf("Essa viatura já está parada!");
-            } else {
-                via[i].situacao = 0;
-                encontrou_codigo=1;
-            }
-        }
-    }
-    if(!encontrou_codigo){
-        printf("Não há nehuma viatura de código %i cadastrada\n", baixa);
+    aux = buscarVia(inicio, codigo);
+
+    if (!aux) {
+        printf("Não há nenhuma viatura de código %u cadastrada!\n", codigo);
+    } else if (!aux->infos.situacao) {
+        printf("Essa viatura já está parada!\n");
+    } else {
+        aux->infos.situacao = 0;
+        printf("Baixa realizada com sucesso!\n");
     }
 }
 
-void verif(void)
+void via_verif(node_via_t *inicio)
 {
     int verificacao=0;
-    int flag=0;
+    node_via_t *p;
+
     printf("\nQual viatura você está buscando (por código)?\n");
     printf("-->");
     scanf("%i", &verificacao);
 
-    for(int i=0; i< qtd_via; i++){
-        if(via[i].codigo == verificacao){
-            imprimirVia(via[i]);
-            flag =1;
-            break;
-        } 
-    }
-    if (!flag){
-            printf("Viatura não existente!\n");
+    p = buscarVia(inicio, verificacao);
+
+    if (!p) {
+        printf("Viatura não existente!\n");
+    } else {
+        imprimirVia(&p->infos);
     }
 }
-
-#endif
