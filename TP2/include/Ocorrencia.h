@@ -16,5 +16,6 @@ void ocr_atendidas(node_ocr_t *inicio);
 void ocr_pendentes(node_ocr_t *inicio);
 void ocr_por_codigo(node_ocr_t *inicio);
 void ocr_por_tipo(node_ocr_t *inicio);
+void excluir_ocr(controle_lista_ocr_t *ctrl);
 
 #endif

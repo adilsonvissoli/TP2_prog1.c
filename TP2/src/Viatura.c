@@ -2,7 +2,9 @@
 #include <string.h>
 #include <stdlib.h>
 #include "../include/Viatura.h"
+#include "../include/Ocorrencia.h"
 #include "../include/Gerais.h"
+#include "../include/Arquivos.h"
 
 
 void inicializar_lista_viaturas(controle_lista_via_t *vias)
@@ -106,6 +108,7 @@ void inserir_node_lista_via(controle_lista_via_t *ctrl, node_via_t *node)
 void listarVia(node_via_t *inicio)
 {
     node_via_t *p;
+    int opc = menu_amostragem();
 
     if(!inicio){
         printf("Nenhuma viatura cadastrada!");
@@ -113,7 +116,7 @@ void listarVia(node_via_t *inicio)
     }
 
     for(p = inicio; p != NULL; p = p->prox){
-        imprimirVia(&p->infos);
+        switch_via(&p->infos);
     }
 }
 
@@ -159,7 +162,7 @@ int via_ativas(node_via_t *inicio)
 
     for(p = inicio; p != NULL; p = p -> prox){
         if(p->infos.situacao ){
-            imprimirVia(&p->infos);
+            switch_via(&p->infos);
             encontrou = 1;
         }
     } if (!encontrou){
@@ -178,11 +181,12 @@ void via_modelo(node_via_t *inicio)
     printf("Qual é o modelo que você deseja consultar?\n");
     printf("-->");
     fgets(teste, T, stdin);
+    minusculo(teste);
     teste[strlen(teste)-1]='\0';
 
     for(p = inicio; p != NULL; p = p -> prox){
         if(!strcmp(p->infos.modelo, teste)){
-            imprimirVia(&p->infos);
+            switch_via(&p->infos);
             encontrou = 1;
         }
     } if(!encontrou){
@@ -193,11 +197,9 @@ void via_modelo(node_via_t *inicio)
 void via_baixa(node_via_t *inicio)
 {
     node_via_t *aux;
-    u_int codigo;
     int baixa;
-    int encontrou_codigo=0;
     
-    if(via_ativas(!inicio)){
+    if(via_ativas(inicio) == 0){
         return;
     }
 
@@ -206,10 +208,10 @@ void via_baixa(node_via_t *inicio)
     scanf("%i", &baixa);
     getchar();
 
-    aux = buscarVia(inicio, codigo);
+    aux = buscarVia(inicio, baixa);
 
     if (!aux) {
-        printf("Não há nenhuma viatura de código %u cadastrada!\n", codigo);
+        printf("Não há nenhuma viatura de código %u cadastrada!\n", baixa);
     } else if (!aux->infos.situacao) {
         printf("Essa viatura já está parada!\n");
     } else {
@@ -232,6 +234,77 @@ void via_verif(node_via_t *inicio)
     if (!p) {
         printf("Viatura não existente!\n");
     } else {
-        imprimirVia(&p->infos);
+        switch_via(&p->infos);
+    }
+}
+
+void excluir_via(controle_lista_via_t *ctrl_via, controle_lista_ocr_t *ctrl_ocr) 
+{
+
+    node_via_t *atual_via = ctrl_via->primeiro;
+    node_via_t *anterior_via = NULL;
+    node_ocr_t *atual_ocr;
+    node_ocr_t *anterior_ocr = NULL;
+    node_ocr_t *apagar;
+    u_int codigo;
+    int removidas = 0;
+
+    printf("Qual o código da viatura que deseja excluir?\n");
+    printf("-->");
+    scanf("%u", &codigo);
+    getchar();
+
+    while (atual_via != NULL && atual_via->infos.codigo != codigo) {
+        anterior_via = atual_via;
+        atual_via = atual_via->prox;
+    }
+
+    if (atual_via == NULL) {
+        printf("Viatura não encontrada!\n");
+        return;
+    }
+
+    atual_ocr = ctrl_ocr->primeiro;
+
+    while (atual_ocr != NULL) {
+        if (atual_ocr->infos.codigo_via == (int)codigo) {
+            apagar = atual_ocr;
+            atual_ocr = atual_ocr->prox;          
+
+            if (anterior_ocr == NULL) {
+                ctrl_ocr->primeiro = atual_ocr;
+            } else {
+                anterior_ocr->prox = atual_ocr;
+            }
+
+            if (ctrl_ocr->ultimo == apagar) {
+                ctrl_ocr->ultimo = anterior_ocr;
+            }
+
+            free(apagar);
+            ctrl_ocr->qtd_ocr--;
+            removidas++;
+        } else {
+            anterior_ocr = atual_ocr;
+            atual_ocr = atual_ocr->prox;
+        }
+    }
+
+    if (anterior_via == NULL) {
+        ctrl_via->primeiro = atual_via->prox;
+    } else {
+        anterior_via->prox = atual_via->prox;
+    }
+
+    if (ctrl_via->ultimo == atual_via) {
+        ctrl_via->ultimo = anterior_via;
+    }
+
+    free(atual_via);
+    ctrl_via->qtd_via--;
+
+    printf("Viatura excluida\n");
+    if (removidas > 0) {
+        printf("%d ocorrências excluidas junto\n", removidas);
     }
 }

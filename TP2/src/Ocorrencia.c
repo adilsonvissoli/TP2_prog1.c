@@ -96,7 +96,7 @@ void listarOcr(node_ocr_t *inicio)
     }
 
     for(p = inicio; p != NULL; p = p->prox){
-        imprimirOcr(&p->infos);
+        switch_ocr(&p->infos);
     }
 }
 
@@ -134,19 +134,21 @@ node_ocr_t *buscarOcr(node_ocr_t *inicio, int codigo)
     return buscarOcr(inicio->prox, codigo);
 }
 
-int ocr_atendidas(node_ocr_t *inicio)
+void ocr_atendidas(node_ocr_t *inicio)
 {
     node_ocr_t *p;
     int encontrou = 0;
 
     for(p = inicio; p != NULL; p = p -> prox){
         if(p->infos.status ){
-            imprimirOcr(&p->infos);
+            switch_ocr(&p->infos);
             encontrou = 1;
         }
     } if (!encontrou){
         printf("Nenhuma ocorrência está ativa!\n");
     }
+
+    return;
 }
 
 void ocr_pendentes(node_ocr_t *inicio)
@@ -156,7 +158,7 @@ void ocr_pendentes(node_ocr_t *inicio)
 
     for(p = inicio; p != NULL; p = p -> prox){
         if(!p->infos.status ){
-            imprimirOcr(&p->infos);
+            switch_ocr(&p->infos);
             encontrou = 1;
         }
     } if (!encontrou){
@@ -179,7 +181,7 @@ void ocr_por_codigo(node_ocr_t *inicio)
     if (aux == NULL) {
         printf("Nenhuma ocorrência encontrada!\n");
     } else {
-        imprimirOcr(&aux->infos);
+        switch_ocr(&aux->infos);
     }
 }
 
@@ -198,7 +200,7 @@ void ocr_por_tipo(node_ocr_t *inicio)
 
     for (p = inicio; p != NULL; p = p->prox) {
         if (!strcmp(p->infos.tipo, teste)) {
-            imprimirOcr(&p->infos);
+            switch_ocr(&p->infos);
             encontrou = 1;
         }
     }
@@ -206,4 +208,42 @@ void ocr_por_tipo(node_ocr_t *inicio)
     if (!encontrou) {
         printf("Nenhuma ocorrência encontrada!\n");
     }
+}
+
+void excluir_ocr(controle_lista_ocr_t *ctrl)
+{
+    
+    node_ocr_t *atual = ctrl->primeiro;
+    node_ocr_t *anterior = NULL;
+    int codigo;
+
+    printf("Qual o código da ocorrência que deseja excluir?\n");
+    printf("-->");
+    scanf("%i", &codigo);
+    getchar();
+
+    while (atual != NULL && atual->infos.codigo != codigo) {
+        anterior = atual;
+        atual = atual->prox;
+    }
+
+    if (!atual) {
+        printf("Ocorrência não encontrada!\n");
+        return;
+    }
+
+    if (!anterior) {
+        ctrl->primeiro = atual->prox;
+    } else {
+        anterior->prox = atual->prox;
+    }
+
+    if (ctrl->ultimo == atual) {
+        ctrl->ultimo = anterior;
+    }
+
+    free(atual);
+    ctrl->qtd_ocr--;
+
+    printf("Ocorrência excluida");
 }

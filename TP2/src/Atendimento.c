@@ -9,7 +9,7 @@ void atendimento(node_via_t *vias, node_ocr_t *ocrs)
 {
     node_ocr_t *ocr;
     node_via_t *via;
-    int testeOcr = 0, testeVia = 0, encontrouOcr=0, encontrouVia=0;
+    int testeOcr = 0, testeVia = 0;
 
     printf("\n|=====================|\n");
     printf("|=====ATENDIMENTO=====|\n");
@@ -56,7 +56,7 @@ void PorVia(node_via_t *vias, node_ocr_t *inicio)
 
     printf("Qual o código da viatura que você quer ver seus atendimentos?\n");
     printf("-->");
-    scanf("%i", teste);
+    scanf("%i", &teste);
     getchar();
 
     aux = buscarVia(vias, teste);
@@ -68,7 +68,7 @@ void PorVia(node_via_t *vias, node_ocr_t *inicio)
 
     for(p=inicio; p; p = p->prox){
         if(p->infos.status && p->infos.codigo_via == teste){
-            imprimirOcr(&p->infos);
+            switch_ocr(&p->infos);
             encontrou = 1;
         }
     } if(!encontrou){
@@ -86,11 +86,12 @@ void PorTipo(node_ocr_t *inicio)
     printf("Qual tipo de crime você deseja consultar por?\n");
     printf("-->");
     fgets(aux, T, stdin);
+    minusculo(aux);
     aux[strlen(aux)-1] = '\0';
 
     for(p = inicio; p; p = p -> prox){
-        if(strcmp(aux, p->infos.tipo) && p->infos.status){
-            imprimirOcr(&p->infos);
+        if(!strcmp(aux, p->infos.tipo) && p->infos.status){
+            switch_ocr(&p->infos);
             encontrou = 1;
         }
     } if(!encontrou){
@@ -101,10 +102,10 @@ void PorTipo(node_ocr_t *inicio)
 void PorInter(node_ocr_t *inicio)
 {
     node_ocr_t *p;
-    int teste_ano1, teste_mes1, teste_dia1, teste_ano2, teste_mes2, teste_dia2;
+    u_int teste_ano1, teste_mes1, teste_dia1, teste_ano2, teste_mes2, teste_dia2;
     int inf, sup, data, encontrou = 0;
     int troca;
-    int verif_data1 =0, verif_data2 =0;
+    u_int verif_data1 =0, verif_data2 =0;
 
     do{
         verif_data1 =0;
@@ -142,7 +143,7 @@ void PorInter(node_ocr_t *inicio)
 
     data = p->infos.data.ano * 10000 + p->infos.data.mes *100 + p->infos.data.dia; // aaaa/mm/dd 
         if(data <= sup && data >= inf && p->infos.status){
-                imprimirOcr(&p->infos);
+                switch_ocr(&p->infos);
                 encontrou = 1;
             } else if(data <= sup && data >= inf && !p->infos.status){
                 printf("Ocorrência não atendida\n");

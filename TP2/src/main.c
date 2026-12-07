@@ -7,6 +7,7 @@
 #include "../include/Viatura.h"
 #include "../include/Ocorrencia.h"
 #include "../include/Atendimento.h"
+#include "../include/Arquivos.h"
 
 //ESTRUTURA --> primeiro switch case para 1. 2. ou 3. --> segundo switch case para as funcoes de cada necessidade. (do while para rodar tudo pelo menos uma vez(em cada menu))
 
@@ -26,13 +27,16 @@ int main()
     inicializar_lista_viaturas(&lista_via);
     inicializar_lista_ocorrencias(&lista_ocr);
 
+    ler_dados_via(&lista_via);
+    ler_dados_ocr(&lista_ocr);
+
     do {
         opcao = menu();
             switch (opcao) {
                 
                 case 1:
                 do{
-                opcao1 = menu1();
+                opcao1 = menu_via();
                     switch (opcao1) {
                         case 0:
                         break;
@@ -56,6 +60,8 @@ int main()
                                 break;
                         case 6: via_verif(lista_via.primeiro);
                                 break;
+                        case 7: excluir_via(&lista_via, &lista_ocr);
+                                break;
                         default: printf("Opção não existente!");
                         break;
                     }
@@ -63,7 +69,7 @@ int main()
                 break;
                 case 2:
                 do{
-                opcao2 = menu2();
+                opcao2 = menu_ocr();
                     switch (opcao2) {
                         case 0:
                         break;
@@ -87,6 +93,8 @@ int main()
                                 break;
                         case 6: ocr_por_tipo(lista_ocr.primeiro);
                                 break;
+                        case 7: excluir_ocr(&lista_ocr);
+                                break;
                         default: printf("Opção não existente!");
                         break;
                     }
@@ -94,7 +102,7 @@ int main()
                 break;
                 case 3:
                 do{
-                opcao3 = menu3();
+                opcao3 = menu_atendimento();
                     switch (opcao3) {
                         case 0:
                         break;
@@ -112,7 +120,10 @@ int main()
                 } while (opcao3 != 0);
                 break;
             }
-    } while(opcao != 0);   
+    } while(opcao != 0);
+    
+    salvar_dados_via(lista_via.primeiro);
+    salvar_dados_ocr(lista_ocr.primeiro);
 
     liberarVia(&lista_via);
     liberarOcr(&lista_ocr);

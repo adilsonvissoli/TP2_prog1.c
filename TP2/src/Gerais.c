@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <string.h>
 #include "../include/Gerais.h"
+#include "../include/Arquivos.h"
 
 void imprimirVia(via_t *v)
 {
@@ -27,32 +28,48 @@ void imprimirOcr(ocr_t *o)
     printf("\nViatura responsável..: %i",  o->codigo_via);
 }
 
-/*
-void verif_via()
+void switch_via(node_via_t *inicio)
 {
-    if(qtd_via == 0){
-        printf("Nenhuma viatura cadastrada\n");
+    int opc = menu_amostragem();
+    node_via_t *p;
+
+    switch (opc){
+        case 1: for (p = inicio; p; p = p->prox) imprimirVia(&p->infos);
+            break;
+        case 2: exportar_csv_viaturas(inicio);
+            break;
+        case 3: exportar_html_viaturas(inicio);
+            break;
+        default: break;
     }
 }
 
-void verif_ocr()
+void switch_ocr(node_ocr_t *inicio)
 {
-    if(qtd_ocr == 0){
-        printf("Nenhuma ocorrência cadastrada\n");
+    int opc = menu_amostragem();
+    node_ocr_t *p;
+
+    switch (opc){
+        case 1: for (p = inicio; p; p = p->prox) imprimirOcr(&p->infos);
+            break;
+        case 2: exportar_csv_ocorrencias(inicio);
+            break;
+        case 3: exportar_html_ocorrencia(inicio);
+            break;
+        default: break;
     }
 }
-*/
 
 void minusculo(string minuscula)
 {
-    for (int i=0;i<T; i++){
+    for (int i=0;minuscula[i] != '\0'; i++){
         if(minuscula[i] >= 65 && minuscula[i] <=90){
             minuscula[i] += 32;
         }
     }
 }
 
-int verificacao_data(int dia, int mes, int ano)
+int verificacao_data(u_int dia, u_int mes, u_int ano)
 {
     const u_int meses_31[] = {1, 3, 5, 7, 8, 10, 12};
     const u_int meses_30[] = {4, 6, 9, 11};

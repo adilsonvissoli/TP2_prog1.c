@@ -9,7 +9,7 @@ OBJETOS = ./objs/
 NAME = teste
 
 all: $(SRC)main.c $(OBJETOS)viatura.o $(OBJETOS)ocorrencia.o $(OBJETOS)atendimento.o $(OBJETOS)gerais.o $(OBJETOS)menus.o
-	$(CC) $(FLAGS) $(SRC)main.c $(OBJETOS)viatura.o $(OBJETOS)ocorrencia.o $(OBJETOS)atendimento.o $(OBJETOS)gerais.o $(OBJETOS)menus.o -o $(NAME)
+	$(CC) $(FLAGS) $(SRC)main.c $(OBJETOS)viatura.o $(OBJETOS)ocorrencia.o $(OBJETOS)atendimento.o $(OBJETOS)gerais.o $(OBJETOS)menus.o $(OBJETOS)arquivos.o -o $(NAME)
 
 $(OBJETOS)viatura.o: $(SRC)Viatura.c $(INCLUDE)Viatura.h $(INCLUDE)Gerais.h $(INCLUDE)Tipos.h
 	$(MKDIR) $(OBJETOS)
@@ -30,6 +30,10 @@ $(OBJETOS)gerais.o: $(SRC)Gerais.c $(INCLUDE)Gerais.h $(INCLUDE)Tipos.h
 $(OBJETOS)menus.o: $(SRC)Menus.c $(INCLUDE)Menus.h
 	$(MKDIR) $(OBJETOS)
 	$(CC) $(FLAGS) -c $(SRC)Menus.c -o $(OBJETOS)menus.o
+
+$(OBJETOS)arquivos.o: $(SRC)Arquivos.c -o $(INCLUDE)Arquivos.h $(INCLUDE)Tipos.h
+	$(MKDIR) $(OBJETOS)
+	$(CC) $(FLAGS) -c $(SRC)Arquivos.c -o $(OBJETOS)Arquivos.o
 
 REMOVER:
 	$(CLEAR) $(OBJETOS)*.o $(NAME)
