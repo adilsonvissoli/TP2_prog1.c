@@ -1,9 +1,11 @@
 #include <stdio.h>
 #include <string.h>
+#include <stdlib.h>
 #include "../include/Atendimento.h"
 #include "../include/Viatura.h"
 #include "../include/Ocorrencia.h"
 #include "../include/Gerais.h"
+#include "../include/Menus.h"
 
 void atendimento(node_via_t *vias, node_ocr_t *ocrs)
 {
@@ -51,6 +53,7 @@ void atendimento(node_via_t *vias, node_ocr_t *ocrs)
 void PorVia(node_via_t *vias, node_ocr_t *inicio)
 {
     node_ocr_t *p;
+    node_ocr_t *temporario = NULL, *aux_temporario = NULL, *copia = NULL;
     node_via_t *aux;
     int teste=0, encontrou=0;
 
@@ -68,18 +71,32 @@ void PorVia(node_via_t *vias, node_ocr_t *inicio)
 
     for(p=inicio; p; p = p->prox){
         if(p->infos.status && p->infos.codigo_via == teste){
-            switch_ocr(&p->infos);
+            copia = criar_novo_node_ocr(p->infos);
+            if (!temporario) temporario = aux_temporario = copia;
+            else 
+            {
+                aux_temporario->prox = copia;
+                aux_temporario = copia;
+            }
             encontrou = 1;
         }
     } if(!encontrou){
         printf("Nenhuma ocorrência atendida por esta viatura\n");
+        return;
     }
+    
+    int opc = menu_amostragem();
+    switch_ocr(temporario, opc);
+
+    liberar_temp_ocr(temporario);
+    return;
 }
 
 //Vou fazer o aux se tornar minusculo e aceitar uma letra de diferença (para passar com diferenças de acentuação)
 void PorTipo(node_ocr_t *inicio)
 {
     node_ocr_t *p;
+    node_ocr_t *temporario = NULL, *aux_temporario = NULL, *copia = NULL;
     string aux;
     int encontrou=0;
 
@@ -91,17 +108,31 @@ void PorTipo(node_ocr_t *inicio)
 
     for(p = inicio; p; p = p -> prox){
         if(!strcmp(aux, p->infos.tipo) && p->infos.status){
-            switch_ocr(&p->infos);
+            copia = criar_novo_node_ocr(p->infos);
+            if (!temporario) temporario = aux_temporario = copia;
+            else 
+            {
+                aux_temporario->prox = copia;
+                aux_temporario = copia;
+            }
             encontrou = 1;
         }
     } if(!encontrou){
         printf("Nenhuma ocorrência atendida do tipo %s\n", aux);
+        return;
     }
+
+    int opc = menu_amostragem();
+    switch_ocr(temporario, opc);
+
+    liberar_temp_ocr(temporario);
+    return;
 }
 
 void PorInter(node_ocr_t *inicio)
 {
     node_ocr_t *p;
+    node_ocr_t *temporario = NULL, *aux_temporario = NULL, *copia = NULL;
     u_int teste_ano1, teste_mes1, teste_dia1, teste_ano2, teste_mes2, teste_dia2;
     int inf, sup, data, encontrou = 0;
     int troca;
@@ -143,13 +174,25 @@ void PorInter(node_ocr_t *inicio)
 
     data = p->infos.data.ano * 10000 + p->infos.data.mes *100 + p->infos.data.dia; // aaaa/mm/dd 
         if(data <= sup && data >= inf && p->infos.status){
-                switch_ocr(&p->infos);
+                copia = criar_novo_node_ocr(p->infos);
+                if (!temporario) temporario = aux_temporario = copia;
+                else 
+                {
+                    aux_temporario->prox = copia;
+                    aux_temporario = copia;
+                }
                 encontrou = 1;
             } else if(data <= sup && data >= inf && !p->infos.status){
                 printf("Ocorrência não atendida\n");
             }     
     } if(!encontrou){
             printf("Não há ocorrências nese intervalo de datas!\n");
+            return;
     } 
 
+    int opc = menu_amostragem();
+    switch_ocr(temporario, opc);
+
+    liberar_temp_ocr(temporario);
+    return;
 }

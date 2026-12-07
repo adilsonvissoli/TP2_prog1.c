@@ -8,7 +8,7 @@ INCLUDE = ./include/
 OBJETOS = ./objs/
 NAME = teste
 
-all: $(SRC)main.c $(OBJETOS)viatura.o $(OBJETOS)ocorrencia.o $(OBJETOS)atendimento.o $(OBJETOS)gerais.o $(OBJETOS)menus.o
+all: $(SRC)main.c $(OBJETOS)viatura.o $(OBJETOS)ocorrencia.o $(OBJETOS)atendimento.o $(OBJETOS)gerais.o $(OBJETOS)menus.o $(OBJETOS)arquivos.o
 	$(CC) $(FLAGS) $(SRC)main.c $(OBJETOS)viatura.o $(OBJETOS)ocorrencia.o $(OBJETOS)atendimento.o $(OBJETOS)gerais.o $(OBJETOS)menus.o $(OBJETOS)arquivos.o -o $(NAME)
 
 $(OBJETOS)viatura.o: $(SRC)Viatura.c $(INCLUDE)Viatura.h $(INCLUDE)Gerais.h $(INCLUDE)Tipos.h
@@ -31,9 +31,9 @@ $(OBJETOS)menus.o: $(SRC)Menus.c $(INCLUDE)Menus.h
 	$(MKDIR) $(OBJETOS)
 	$(CC) $(FLAGS) -c $(SRC)Menus.c -o $(OBJETOS)menus.o
 
-$(OBJETOS)arquivos.o: $(SRC)Arquivos.c -o $(INCLUDE)Arquivos.h $(INCLUDE)Tipos.h
+$(OBJETOS)arquivos.o: $(SRC)Arquivos.c $(INCLUDE)Arquivos.h $(INCLUDE)Tipos.h $(INCLUDE)Viatura.h $(INCLUDE)Ocorrencia.h
 	$(MKDIR) $(OBJETOS)
-	$(CC) $(FLAGS) -c $(SRC)Arquivos.c -o $(OBJETOS)Arquivos.o
+	$(CC) $(FLAGS) -c $(SRC)Arquivos.c -o $(OBJETOS)arquivos.o
 
 REMOVER:
 	$(CLEAR) $(OBJETOS)*.o $(NAME)

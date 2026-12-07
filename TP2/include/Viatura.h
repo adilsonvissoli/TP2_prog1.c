@@ -17,5 +17,6 @@ void via_modelo(node_via_t *inicio);
 void via_baixa(node_via_t *inicio);
 void via_verif(node_via_t *inicio);
 void excluir_via(controle_lista_via_t *ctrl_via, controle_lista_ocr_t *ctrl_ocr);
+void liberar_temp_via(node_via_t *inicio);
 
 #endif

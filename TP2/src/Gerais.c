@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <string.h>
 #include "../include/Gerais.h"
+#include "../include/Arquivos.h"
 
 void imprimirVia(via_t *v)
 {
@@ -32,13 +33,19 @@ void switch_via(node_via_t *inicio, int opc)
     node_via_t *p;
 
     switch (opc){
+        case 0: break;
+
         case 1: for (p = inicio; p; p = p->prox) imprimirVia(&p->infos);
             break;
+
         case 2: exportar_csv_viaturas(inicio);
             break;
+
         case 3: exportar_html_viaturas(inicio);
             break;
-        default: break;
+
+        default: printf("Opção invalida\n");
+            break;
     }
 }
 
@@ -47,13 +54,19 @@ void switch_ocr(node_ocr_t *inicio, int opc)
     node_ocr_t *p;
 
     switch (opc){
+        case 0: break;
+
         case 1: for (p = inicio; p; p = p->prox) imprimirOcr(&p->infos);
             break;
+
         case 2: exportar_csv_ocorrencias(inicio);
             break;
+
         case 3: exportar_html_ocorrencias(inicio);
             break;
-        default: break;
+
+        default: printf("Opção invalida\n");
+            break;
     }
 }
 

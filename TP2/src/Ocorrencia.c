@@ -12,6 +12,17 @@ void inicializar_lista_ocorrencias(controle_lista_ocr_t *ocrs)
     ocrs -> qtd_ocr = 0;
 }
 
+void liberar_temp_ocr(node_ocr_t *inicio)
+{
+    node_ocr_t *prox;
+    while (inicio) 
+    { 
+        prox = inicio->prox;
+        free(inicio);
+        inicio = prox;
+    }
+}
+
 void cadastrarOcr(ocr_t *aux, u_int codigo)
 {
     int verif_tipo = 0, verif_data = 0;
@@ -89,17 +100,14 @@ void inserir_node_lista_ocr(controle_lista_ocr_t *ctrl, node_ocr_t *node)
 
 void listarOcr(node_ocr_t *inicio)
 {
-    node_ocr_t *p;
-    int opc = menu_amostragem();
-
     if(!inicio){
         printf("Nenhuma ocorrência cadastrada!");
         return;
     }
 
-    for(p = inicio; p != NULL; p = p->prox){
-        switch_ocr(&p->infos, opc);
-    }
+    int opc = menu_amostragem();
+
+    switch_ocr(inicio, opc);
 }
 
 void liberarOcr(controle_lista_ocr_t *ctrl)
@@ -139,41 +147,64 @@ node_ocr_t *buscarOcr(node_ocr_t *inicio, int codigo)
 void ocr_atendidas(node_ocr_t *inicio)
 {
     node_ocr_t *p;
-    int opc = menu_amostragem();
+    node_ocr_t *temporario = NULL, *aux_temporario = NULL, *copia = NULL;
     int encontrou = 0;
 
     for(p = inicio; p != NULL; p = p -> prox){
         if(p->infos.status ){
-            switch_ocr(&p->infos, opc);
+            copia = criar_novo_node_ocr(p->infos);
+            if (!temporario) temporario = aux_temporario = copia;
+            else 
+            {
+                aux_temporario->prox = copia;
+                aux_temporario = copia;
+            }
             encontrou = 1;
         }
     } if (!encontrou){
         printf("Nenhuma ocorrência está ativa!\n");
+        return;
     }
 
+    int opc = menu_amostragem();
+    switch_ocr(temporario, opc);
+
+    liberar_temp_ocr(temporario);
     return;
 }
 
 void ocr_pendentes(node_ocr_t *inicio)
 {
     node_ocr_t *p;
-    int opc = menu_amostragem();
+    node_ocr_t *temporario = NULL, *aux_temporario = NULL, *copia = NULL;
     int encontrou = 0;
 
     for(p = inicio; p != NULL; p = p -> prox){
         if(!p->infos.status ){
-            switch_ocr(&p->infos, opc);
+            copia = criar_novo_node_ocr(p->infos);
+            if (!temporario) temporario = aux_temporario = copia;
+            else 
+            {
+                aux_temporario->prox = copia;
+                aux_temporario = copia;
+            }
             encontrou = 1;
         }
     } if (!encontrou){
-        printf("Nenhuma ocorrência está ativa!\n");
+        printf("Nenhuma ocorrência está pendente\n");
+        return;
     }
+
+    int opc = menu_amostragem();
+    switch_ocr(temporario, opc);
+
+    liberar_temp_ocr(temporario);
+    return;
 }
 
 void ocr_por_codigo(node_ocr_t *inicio)
 {
     node_ocr_t *aux;
-    int opc = menu_amostragem();
     int teste = 0;
 
     printf("Qual ocorrência você quer verificar (Por código)?\n");
@@ -185,8 +216,9 @@ void ocr_por_codigo(node_ocr_t *inicio)
 
     if (aux == NULL) {
         printf("Nenhuma ocorrência encontrada!\n");
+        return;
     } else {
-        switch_ocr(&aux->infos, opc);
+        imprimirOcr(&aux->infos);
     }
 }
 
@@ -194,8 +226,8 @@ void ocr_por_codigo(node_ocr_t *inicio)
 void ocr_por_tipo(node_ocr_t *inicio)
 {
     node_ocr_t *p;
+    node_ocr_t *temporario = NULL, *aux_temporario = NULL, *copia = NULL;
     string teste;
-    int opc = menu_amostragem();
     int encontrou = 0;
 
     printf("Qual o tipo de ocorrência você quer verificar?\n");
@@ -206,7 +238,13 @@ void ocr_por_tipo(node_ocr_t *inicio)
 
     for (p = inicio; p != NULL; p = p->prox) {
         if (!strcmp(p->infos.tipo, teste)) {
-            switch_ocr(&p->infos, opc);
+            copia = criar_novo_node_ocr(p->infos);
+            if (!temporario) temporario = aux_temporario = copia;
+            else 
+            {
+                aux_temporario->prox = copia;
+                aux_temporario = copia;
+            }
             encontrou = 1;
         }
     }
@@ -214,6 +252,12 @@ void ocr_por_tipo(node_ocr_t *inicio)
     if (!encontrou) {
         printf("Nenhuma ocorrência encontrada!\n");
     }
+
+    int opc = menu_amostragem();
+    switch_ocr(temporario, opc);
+
+    liberar_temp_ocr(temporario);
+    return;
 }
 
 void excluir_ocr(controle_lista_ocr_t *ctrl)

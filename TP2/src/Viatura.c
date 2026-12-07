@@ -15,6 +15,17 @@ void inicializar_lista_viaturas(controle_lista_via_t *vias)
     vias -> qtd_via = 0;
 }
 
+void liberar_temp_via(node_via_t *inicio)
+{
+    node_via_t *prox;
+    while (inicio) 
+    { 
+        prox = inicio->prox;
+        free(inicio);
+        inicio = prox;
+    }
+}
+
 void cadastrarVia(via_t *aux, u_int codigo)
 {
     int verif_tipo=0, verif_producao=0, verif_valor=0, verif_situacao=0;
@@ -108,17 +119,13 @@ void inserir_node_lista_via(controle_lista_via_t *ctrl, node_via_t *node)
 
 void listarVia(node_via_t *inicio)
 {
-    node_via_t *p;
-    int opc = menu_amostragem();
-
     if(!inicio){
         printf("Nenhuma viatura cadastrada!");
         return;
     }
+    int opc = menu_amostragem();
 
-    for(p = inicio; p != NULL; p = p->prox){
-        switch_via(&p->infos, opc);
-    }
+    switch_via(inicio, opc);
 }
 
 void liberarVia(controle_lista_via_t *ctrl)
@@ -159,18 +166,30 @@ node_via_t *buscarVia(node_via_t *inicio, u_int codigo)
 int via_ativas(node_via_t *inicio)
 {
     node_via_t *p;
-    int opc = menu_amostragem();
+    node_via_t *temporario = NULL, *aux_temporario = NULL, *copia = NULL;
     int encontrou = 0;
 
-    for(p = inicio; p != NULL; p = p -> prox){
+    for(p = inicio; p; p = p -> prox){
         if(p->infos.situacao ){
-            switch_via(&p->infos, opc);
+            copia = criar_novo_node_via(p->infos);
+            if (!temporario) temporario = aux_temporario = copia;
+            else 
+            {
+                aux_temporario->prox = copia;
+                aux_temporario = copia;
+            }
+
             encontrou = 1;
         }
     } if (!encontrou){
         printf("Nenhuma viatura está ativa!\n");
+        return 0;
     }
 
+    int opc = menu_amostragem();
+    switch_via(temporario, opc);
+
+    liberar_temp_via(temporario);
     return encontrou;
 }
 
@@ -178,7 +197,7 @@ void via_modelo(node_via_t *inicio)
 {
     node_via_t *p;
     string teste;
-    int opc = menu_amostragem();
+    node_via_t *temporario = NULL, *aux_temporario = NULL, *copia = NULL;
     int encontrou =0;
 
     printf("Qual é o modelo que você deseja consultar?\n");
@@ -189,21 +208,42 @@ void via_modelo(node_via_t *inicio)
 
     for(p = inicio; p != NULL; p = p -> prox){
         if(!strcmp(p->infos.modelo, teste)){
-            switch_via(&p->infos, opc);
+            copia = criar_novo_node_via(p->infos);
+            if (!temporario) temporario = aux_temporario = copia;
+            else 
+            {
+                aux_temporario->prox = copia;
+                aux_temporario = copia;
+            }
+
             encontrou = 1;
         }
     } if(!encontrou){
         printf("Não há nenhuma viatura desse modelo cadastrada!\n");
+        return;
     }
+
+    int opc = menu_amostragem();
+    switch_via(temporario, opc);
+
+    liberar_temp_via(temporario);
+    return;
 }
 
 void via_baixa(node_via_t *inicio)
 {
-    node_via_t *aux;
-    int baixa;
+    node_via_t *aux, *p;
+    int baixa, encontrou = 0;
     
-    if(via_ativas(inicio) == 0){
-        return;
+    for (p = inicio; p; p = p->prox) {
+        if (p->infos.situacao) 
+        { 
+            encontrou = 1;
+            break;
+        }
+    } if(!encontrou){
+        printf("Nenhuma viatura ativa");
+        return; 
     }
 
     printf("\nPara dar baixa em uma viatura, veja as opções de baixa e indique-a pelo seu código\n");
@@ -225,20 +265,20 @@ void via_baixa(node_via_t *inicio)
 
 void via_verif(node_via_t *inicio)
 {
-    int opc = menu_amostragem();
     int verificacao=0;
     node_via_t *p;
 
     printf("\nQual viatura você está buscando (por código)?\n");
     printf("-->");
     scanf("%i", &verificacao);
+    getchar();
 
     p = buscarVia(inicio, verificacao);
 
     if (!p) {
         printf("Viatura não existente!\n");
     } else {
-        switch_via(&p->infos, opc);
+        imprimirVia(&p->infos);
     }
 }
 
