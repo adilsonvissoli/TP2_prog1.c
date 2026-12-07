@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include "../include/Ocorrencia.h"
 #include "../include/Gerais.h"
+#include "../include/Menus.h"
 
 void inicializar_lista_ocorrencias(controle_lista_ocr_t *ocrs)
 {
@@ -89,6 +90,7 @@ void inserir_node_lista_ocr(controle_lista_ocr_t *ctrl, node_ocr_t *node)
 void listarOcr(node_ocr_t *inicio)
 {
     node_ocr_t *p;
+    int opc = menu_amostragem();
 
     if(!inicio){
         printf("Nenhuma ocorrência cadastrada!");
@@ -96,7 +98,7 @@ void listarOcr(node_ocr_t *inicio)
     }
 
     for(p = inicio; p != NULL; p = p->prox){
-        switch_ocr(&p->infos);
+        switch_ocr(&p->infos, opc);
     }
 }
 
@@ -137,11 +139,12 @@ node_ocr_t *buscarOcr(node_ocr_t *inicio, int codigo)
 void ocr_atendidas(node_ocr_t *inicio)
 {
     node_ocr_t *p;
+    int opc = menu_amostragem();
     int encontrou = 0;
 
     for(p = inicio; p != NULL; p = p -> prox){
         if(p->infos.status ){
-            switch_ocr(&p->infos);
+            switch_ocr(&p->infos, opc);
             encontrou = 1;
         }
     } if (!encontrou){
@@ -154,11 +157,12 @@ void ocr_atendidas(node_ocr_t *inicio)
 void ocr_pendentes(node_ocr_t *inicio)
 {
     node_ocr_t *p;
+    int opc = menu_amostragem();
     int encontrou = 0;
 
     for(p = inicio; p != NULL; p = p -> prox){
         if(!p->infos.status ){
-            switch_ocr(&p->infos);
+            switch_ocr(&p->infos, opc);
             encontrou = 1;
         }
     } if (!encontrou){
@@ -169,6 +173,7 @@ void ocr_pendentes(node_ocr_t *inicio)
 void ocr_por_codigo(node_ocr_t *inicio)
 {
     node_ocr_t *aux;
+    int opc = menu_amostragem();
     int teste = 0;
 
     printf("Qual ocorrência você quer verificar (Por código)?\n");
@@ -181,7 +186,7 @@ void ocr_por_codigo(node_ocr_t *inicio)
     if (aux == NULL) {
         printf("Nenhuma ocorrência encontrada!\n");
     } else {
-        switch_ocr(&aux->infos);
+        switch_ocr(&aux->infos, opc);
     }
 }
 
@@ -190,6 +195,7 @@ void ocr_por_tipo(node_ocr_t *inicio)
 {
     node_ocr_t *p;
     string teste;
+    int opc = menu_amostragem();
     int encontrou = 0;
 
     printf("Qual o tipo de ocorrência você quer verificar?\n");
@@ -200,7 +206,7 @@ void ocr_por_tipo(node_ocr_t *inicio)
 
     for (p = inicio; p != NULL; p = p->prox) {
         if (!strcmp(p->infos.tipo, teste)) {
-            switch_ocr(&p->infos);
+            switch_ocr(&p->infos, opc);
             encontrou = 1;
         }
     }

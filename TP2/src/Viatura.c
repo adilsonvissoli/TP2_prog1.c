@@ -5,6 +5,7 @@
 #include "../include/Ocorrencia.h"
 #include "../include/Gerais.h"
 #include "../include/Arquivos.h"
+#include "../include/Menus.h"
 
 
 void inicializar_lista_viaturas(controle_lista_via_t *vias)
@@ -116,7 +117,7 @@ void listarVia(node_via_t *inicio)
     }
 
     for(p = inicio; p != NULL; p = p->prox){
-        switch_via(&p->infos);
+        switch_via(&p->infos, opc);
     }
 }
 
@@ -158,11 +159,12 @@ node_via_t *buscarVia(node_via_t *inicio, u_int codigo)
 int via_ativas(node_via_t *inicio)
 {
     node_via_t *p;
+    int opc = menu_amostragem();
     int encontrou = 0;
 
     for(p = inicio; p != NULL; p = p -> prox){
         if(p->infos.situacao ){
-            switch_via(&p->infos);
+            switch_via(&p->infos, opc);
             encontrou = 1;
         }
     } if (!encontrou){
@@ -176,6 +178,7 @@ void via_modelo(node_via_t *inicio)
 {
     node_via_t *p;
     string teste;
+    int opc = menu_amostragem();
     int encontrou =0;
 
     printf("Qual é o modelo que você deseja consultar?\n");
@@ -186,7 +189,7 @@ void via_modelo(node_via_t *inicio)
 
     for(p = inicio; p != NULL; p = p -> prox){
         if(!strcmp(p->infos.modelo, teste)){
-            switch_via(&p->infos);
+            switch_via(&p->infos, opc);
             encontrou = 1;
         }
     } if(!encontrou){
@@ -222,6 +225,7 @@ void via_baixa(node_via_t *inicio)
 
 void via_verif(node_via_t *inicio)
 {
+    int opc = menu_amostragem();
     int verificacao=0;
     node_via_t *p;
 
@@ -234,7 +238,7 @@ void via_verif(node_via_t *inicio)
     if (!p) {
         printf("Viatura não existente!\n");
     } else {
-        switch_via(&p->infos);
+        switch_via(&p->infos, opc);
     }
 }
 

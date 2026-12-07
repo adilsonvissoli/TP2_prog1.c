@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include <string.h>
 #include "../include/Gerais.h"
-#include "../include/Arquivos.h"
 
 void imprimirVia(via_t *v)
 {
@@ -28,9 +27,8 @@ void imprimirOcr(ocr_t *o)
     printf("\nViatura responsável..: %i",  o->codigo_via);
 }
 
-void switch_via(node_via_t *inicio)
+void switch_via(node_via_t *inicio, int opc)
 {
-    int opc = menu_amostragem();
     node_via_t *p;
 
     switch (opc){
@@ -44,9 +42,8 @@ void switch_via(node_via_t *inicio)
     }
 }
 
-void switch_ocr(node_ocr_t *inicio)
+void switch_ocr(node_ocr_t *inicio, int opc)
 {
-    int opc = menu_amostragem();
     node_ocr_t *p;
 
     switch (opc){
@@ -54,7 +51,7 @@ void switch_ocr(node_ocr_t *inicio)
             break;
         case 2: exportar_csv_ocorrencias(inicio);
             break;
-        case 3: exportar_html_ocorrencia(inicio);
+        case 3: exportar_html_ocorrencias(inicio);
             break;
         default: break;
     }
